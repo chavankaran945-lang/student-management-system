@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+
+        <input type="text" name="name" value="{{ student[1] }}" pattern="[A-Za-z ]+" required><br>
+
+        <input type="text" name="roll" value="{{ student[2] }}" required><br>
+
+        <input type="text" name="course" value="{{ student[3] }}" required><br>
+
+        <input type="number" name="age" value="{{ student[4] }}" required><br>
+
+        <select name="gender" required>
+            <option {% if student[5]=='Male' %}selected{% endif %}>Male</option>
+            <option {% if student[5]=='Female' %}selected{% endif %}>Female</option>
+        </select><br>
+
+        <input type="email" name="email" value="{{ student[6] }}" required><br>
+
+        <input type="text" name="phone" value="{{ student[7] }}" pattern="[0-9]{10}" required><br>
+
+        <input type="text" name="address" value="{{ student[8] }}" required><br>
+
+        <input type="date" name="admission_date" value="{{ student[9] }}" required><br><br>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <br>
+    <a href="/view">Back to View</a>
+
+</body>
+</html>
